@@ -1,0 +1,310 @@
+{
+  "system": {
+    "app_name": "RAKSHAK AI",
+    "event_name": "GODAVARI PUSHKARALU 2027",
+    "subtitle": "Intelligent Crowd Safety and Early Warning System",
+    "demo_disclaimer": "DEMONSTRATION CONFIGURATION: Ghat layouts, capacities, and simulated LoRa sensors are configurable demonstration profiles. Video detections and metrics come from actual AI processing.",
+    "default_language": "en",
+    "default_role": "Supervisor",
+    "supervisor_contact": "Control Room Duty Supervisor (Zone-A Desk)",
+    "escalation_timeout_sec": 45,
+    "model_path": "models/yolo11n.pt",
+    "pose_model_path": "models/yolo11n-pose.pt",
+    "offline_mode": false,
+    "sync_endpoint": "local://central-command-mirror",
+    "retention_days": 14,
+    "max_storage_mb": 2048,
+    "incident_pre_seconds": 5,
+    "incident_post_seconds": 5
+  },
+  "thresholds": {
+    "detection_confidence": 0.35,
+    "iou_threshold": 0.45,
+    "counterflow_angle_deg": 125.0,
+    "counterflow_min_people": 4,
+    "counterflow_pct_warning": 22.0,
+    "counterflow_pct_critical": 38.0,
+    "counterflow_persistence_sec": 2.0,
+    "surge_speed_multiplier_warning": 1.65,
+    "surge_speed_multiplier_critical": 2.25,
+    "surge_min_speed_px_sec": 55.0,
+    "surge_min_people": 4,
+    "surge_persistence_sec": 1.5,
+    "bottleneck_min_people": 6,
+    "bottleneck_max_speed_px_sec": 18.0,
+    "bottleneck_persistence_sec": 3.0,
+    "running_speed_px_sec": 135.0,
+    "occupancy_warning_pct": 65.0,
+    "occupancy_critical_pct": 85.0,
+    "sensor_timeout_sec": 20,
+    "camera_freeze_sec": 6.0,
+    "blur_laplacian_min": 35.0,
+    "low_light_brightness_min": 38.0,
+    "blocked_std_min": 10.0
+  },
+  "ghats": [
+    {
+      "ghat_id": "ghat-rmv",
+      "name": "Rajamahendravaram Main Ghat",
+      "name_te": "రాజమహేంద్రవరం ప్రధాన ఘాట్",
+      "is_demo_profile": true,
+      "estimated_capacity": 120,
+      "operational_threshold": 90,
+      "twin_bounds": { "x": 80, "y": 90, "w": 250, "h": 170 },
+      "zones": [
+        { "zone_id": "rmv-bathing", "name": "Main Bathing Steps", "type": "bathing", "capacity": 55, "pos": [155, 195] },
+        { "zone_id": "rmv-entry", "name": "North Entry Gate", "type": "entrance", "capacity": 35, "pos": [125, 115] },
+        { "zone_id": "rmv-exit", "name": "South Exit Corridor", "type": "exit", "capacity": 35, "pos": [265, 120] },
+        { "zone_id": "rmv-narrow", "name": "Narrow Riverbank Passage", "type": "narrow_passage", "capacity": 25, "pos": [280, 215] }
+      ]
+    },
+    {
+      "ghat_id": "ghat-pushkar",
+      "name": "Pushkar Ghat",
+      "name_te": "పుష్కర్ ఘాట్",
+      "is_demo_profile": true,
+      "estimated_capacity": 95,
+      "operational_threshold": 75,
+      "twin_bounds": { "x": 380, "y": 90, "w": 240, "h": 170 },
+      "zones": [
+        { "zone_id": "psk-bathing", "name": "Central Bathing Steps", "type": "bathing", "capacity": 45, "pos": [485, 200] },
+        { "zone_id": "psk-entry", "name": "East Entry Arch", "type": "entrance", "capacity": 28, "pos": [425, 120] },
+        { "zone_id": "psk-exit", "name": "West Exit Pathway", "type": "exit", "capacity": 28, "pos": [575, 120] }
+      ]
+    },
+    {
+      "ghat_id": "ghat-saraswathi",
+      "name": "Saraswathi Ghat",
+      "name_te": "సరస్వతి ఘాట్",
+      "is_demo_profile": true,
+      "estimated_capacity": 80,
+      "operational_threshold": 60,
+      "twin_bounds": { "x": 670, "y": 90, "w": 230, "h": 170 },
+      "zones": [
+        { "zone_id": "sar-bathing", "name": "Bathing Terrace", "type": "bathing", "capacity": 40, "pos": [770, 200] },
+        { "zone_id": "sar-narrow", "name": "Narrow Temple Approach", "type": "narrow_passage", "capacity": 22, "pos": [715, 125] },
+        { "zone_id": "sar-exit", "name": "Exit Plaza", "type": "exit", "capacity": 28, "pos": [845, 125] }
+      ]
+    },
+    {
+      "ghat_id": "ghat-kovvur",
+      "name": "Kovvur Additional Bathing Area",
+      "name_te": "కొవ్వూరు అదనపు స్నాన ఘాట్",
+      "is_demo_profile": true,
+      "estimated_capacity": 70,
+      "operational_threshold": 55,
+      "twin_bounds": { "x": 230, "y": 330, "w": 460, "h": 120 },
+      "zones": [
+        { "zone_id": "kov-bathing", "name": "South Bank Bathing Deck", "type": "bathing", "capacity": 45, "pos": [400, 385] },
+        { "zone_id": "kov-bridge", "name": "Entry / Exit Bridge", "type": "narrow_passage", "capacity": 25, "pos": [585, 385] }
+      ]
+    }
+  ],
+  "pathways": [
+    { "id": "PW-01", "from_zone": "rmv-entry", "to_zone": "rmv-bathing", "name": "RMV North Steps Approach", "is_narrow": false, "alt_routes": ["PW-02"] },
+    { "id": "PW-02", "from_zone": "rmv-bathing", "to_zone": "rmv-exit", "name": "RMV South Exit Boulevard", "is_narrow": false, "alt_routes": ["PW-03"] },
+    { "id": "PW-03", "from_zone": "rmv-bathing", "to_zone": "rmv-narrow", "name": "Riverbank Link Passage", "is_narrow": true, "alt_routes": ["PW-02", "PW-04"] },
+    { "id": "PW-04", "from_zone": "rmv-narrow", "to_zone": "psk-entry", "name": "RMV-Pushkar Promenade", "is_narrow": false, "alt_routes": ["PW-02"] },
+    { "id": "PW-05", "from_zone": "psk-entry", "to_zone": "psk-bathing", "name": "Pushkar Main Descent", "is_narrow": false, "alt_routes": ["PW-06"] },
+    { "id": "PW-06", "from_zone": "psk-bathing", "to_zone": "psk-exit", "name": "Pushkar West Relief Lane", "is_narrow": false, "alt_routes": ["PW-07"] },
+    { "id": "PW-07", "from_zone": "psk-exit", "to_zone": "sar-narrow", "name": "Temple Connector Alley", "is_narrow": true, "alt_routes": ["PW-06", "PW-08"] },
+    { "id": "PW-08", "from_zone": "sar-narrow", "to_zone": "sar-bathing", "name": "Saraswathi Terrace Entry", "is_narrow": false, "alt_routes": ["PW-09"] },
+    { "id": "PW-09", "from_zone": "sar-bathing", "to_zone": "sar-exit", "name": "Saraswathi East Plaza Route", "is_narrow": false, "alt_routes": [] },
+    { "id": "PW-10", "from_zone": "kov-bathing", "to_zone": "kov-bridge", "name": "Kovvur Bridge Causeway", "is_narrow": true, "alt_routes": [] }
+  ],
+  "cameras": [
+    {
+      "camera_id": "CAM-RMV-01",
+      "name": "RMV Main Steps Overview",
+      "ghat_id": "ghat-rmv",
+      "zone_id": "rmv-bathing",
+      "zone_name": "Main Bathing Steps",
+      "location_desc": "North Mast #4 overlooking main bathing steps",
+      "source_type": "unassigned",
+      "source_uri": "",
+      "enabled": true,
+      "conf_threshold": 0.35,
+      "roi_polygon": [[0.15, 0.25], [0.85, 0.25], [0.85, 0.88], [0.15, 0.88]],
+      "counting_line": { "p1": [0.15, 0.55], "p2": [0.85, 0.55], "in_direction": [0, 1] },
+      "twin_pos": [155, 180]
+    },
+    {
+      "camera_id": "CAM-RMV-02",
+      "name": "RMV Narrow Passage Watch",
+      "ghat_id": "ghat-rmv",
+      "zone_id": "rmv-narrow",
+      "zone_name": "Narrow Riverbank Passage",
+      "location_desc": "Archway #2 monitoring riverbank bottleneck corridor",
+      "source_type": "unassigned",
+      "source_uri": "",
+      "enabled": true,
+      "conf_threshold": 0.35,
+      "roi_polygon": [[0.20, 0.22], [0.80, 0.22], [0.80, 0.85], [0.20, 0.85]],
+      "counting_line": { "p1": [0.50, 0.15], "p2": [0.50, 0.88], "in_direction": [1, 0] },
+      "twin_pos": [280, 200]
+    },
+    {
+      "camera_id": "CAM-PSK-01",
+      "name": "Pushkar Central Steps",
+      "ghat_id": "ghat-pushkar",
+      "zone_id": "psk-bathing",
+      "zone_name": "Central Bathing Steps",
+      "location_desc": "East Pylon #1 covering central steps and inflow",
+      "source_type": "unassigned",
+      "source_uri": "",
+      "enabled": true,
+      "conf_threshold": 0.35,
+      "roi_polygon": [[0.12, 0.20], [0.88, 0.20], [0.88, 0.88], [0.12, 0.88]],
+      "counting_line": { "p1": [0.12, 0.52], "p2": [0.88, 0.52], "in_direction": [0, 1] },
+      "twin_pos": [485, 185]
+    },
+    {
+      "camera_id": "CAM-SAR-01",
+      "name": "Saraswathi Temple Approach",
+      "ghat_id": "ghat-saraswathi",
+      "zone_id": "sar-narrow",
+      "zone_name": "Narrow Temple Approach",
+      "location_desc": "Temple Gate Pole #3 covering narrow queue corridor",
+      "source_type": "unassigned",
+      "source_uri": "",
+      "enabled": true,
+      "conf_threshold": 0.35,
+      "roi_polygon": [[0.18, 0.22], [0.82, 0.22], [0.82, 0.85], [0.18, 0.85]],
+      "counting_line": { "p1": [0.50, 0.20], "p2": [0.50, 0.85], "in_direction": [1, 0] },
+      "twin_pos": [715, 115]
+    },
+    {
+      "camera_id": "CAM-KOV-01",
+      "name": "Kovvur Bridge Entry Watch",
+      "ghat_id": "ghat-kovvur",
+      "zone_id": "kov-bridge",
+      "zone_name": "Entry / Exit Bridge",
+      "location_desc": "South Bank Bridge Mast #1",
+      "source_type": "unassigned",
+      "source_uri": "",
+      "enabled": true,
+      "conf_threshold": 0.35,
+      "roi_polygon": [[0.15, 0.22], [0.85, 0.22], [0.85, 0.85], [0.15, 0.85]],
+      "counting_line": { "p1": [0.50, 0.20], "p2": [0.50, 0.85], "in_direction": [-1, 0] },
+      "twin_pos": [585, 370]
+    }
+  ],
+  "lora_gateways": [
+    {
+      "gateway_id": "GW-RMV-01",
+      "name": "Rajamahendravaram LoRa Gateway A",
+      "ghat_id": "ghat-rmv",
+      "mode": "simulated",
+      "serial_port": "COM3",
+      "baud_rate": 115200,
+      "frequency_mhz": 865.4,
+      "twin_pos": [195, 110]
+    },
+    {
+      "gateway_id": "GW-PSK-01",
+      "name": "Pushkar Ghat LoRa Gateway B",
+      "ghat_id": "ghat-pushkar",
+      "mode": "simulated",
+      "serial_port": "COM4",
+      "baud_rate": 115200,
+      "frequency_mhz": 866.2,
+      "twin_pos": [500, 110]
+    },
+    {
+      "gateway_id": "GW-SAR-01",
+      "name": "Saraswathi-Kovvur Relay Gateway C",
+      "ghat_id": "ghat-saraswathi",
+      "mode": "simulated",
+      "serial_port": "COM5",
+      "baud_rate": 115200,
+      "frequency_mhz": 866.8,
+      "twin_pos": [785, 110]
+    }
+  ],
+  "sensors": [
+    {
+      "sensor_id": "SEN-RMV-TEMP-01",
+      "name": "RMV Ghat Ambient Temp",
+      "sensor_type": "temperature",
+      "unit": "°C",
+      "gateway_id": "GW-RMV-01",
+      "ghat_id": "ghat-rmv",
+      "zone_name": "Main Bathing Steps",
+      "expected_min": 20.0,
+      "expected_max": 42.0,
+      "twin_pos": [135, 225]
+    },
+    {
+      "sensor_id": "SEN-RMV-HUM-01",
+      "name": "RMV Ghat Humidity",
+      "sensor_type": "humidity",
+      "unit": "%RH",
+      "gateway_id": "GW-RMV-01",
+      "ghat_id": "ghat-rmv",
+      "zone_name": "Main Bathing Steps",
+      "expected_min": 35.0,
+      "expected_max": 90.0,
+      "twin_pos": [180, 225]
+    },
+    {
+      "sensor_id": "SEN-RMV-GAS-01",
+      "name": "RMV Passage Air Quality (CO2/AQI)",
+      "sensor_type": "air_quality",
+      "unit": "AQI",
+      "gateway_id": "GW-RMV-01",
+      "ghat_id": "ghat-rmv",
+      "zone_name": "Narrow Riverbank Passage",
+      "expected_min": 10.0,
+      "expected_max": 150.0,
+      "twin_pos": [295, 235]
+    },
+    {
+      "sensor_id": "SEN-PSK-TEMP-01",
+      "name": "Pushkar Ghat Temp",
+      "sensor_type": "temperature",
+      "unit": "°C",
+      "gateway_id": "GW-PSK-01",
+      "ghat_id": "ghat-pushkar",
+      "zone_name": "Central Bathing Steps",
+      "expected_min": 20.0,
+      "expected_max": 42.0,
+      "twin_pos": [465, 225]
+    },
+    {
+      "sensor_id": "SEN-PSK-ENV-01",
+      "name": "Pushkar Water-Edge Acoustic/Env",
+      "sensor_type": "environmental",
+      "unit": "dB",
+      "gateway_id": "GW-PSK-01",
+      "ghat_id": "ghat-pushkar",
+      "zone_name": "Central Bathing Steps",
+      "expected_min": 40.0,
+      "expected_max": 92.0,
+      "twin_pos": [520, 225]
+    },
+    {
+      "sensor_id": "SEN-SAR-GAS-01",
+      "name": "Saraswathi Alley Air Quality",
+      "sensor_type": "air_quality",
+      "unit": "AQI",
+      "gateway_id": "GW-SAR-01",
+      "ghat_id": "ghat-saraswathi",
+      "zone_name": "Narrow Temple Approach",
+      "expected_min": 10.0,
+      "expected_max": 150.0,
+      "twin_pos": [735, 155]
+    },
+    {
+      "sensor_id": "SEN-KOV-ENV-01",
+      "name": "Kovvur Bridge Environmental Node",
+      "sensor_type": "environmental",
+      "unit": "cm",
+      "gateway_id": "GW-SAR-01",
+      "ghat_id": "ghat-kovvur",
+      "zone_name": "Entry / Exit Bridge",
+      "expected_min": 100.0,
+      "expected_max": 350.0,
+      "twin_pos": [545, 405]
+    }
+  ]
+}

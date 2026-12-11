@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAKSHAK AI — Godavari Pushkaralu 2027</title>
+  <link rel="stylesheet" href="styles/theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-wrap">
+        <img src="assets/logo.svg" alt="RAKSHAK AI Logo" class="brand-logo">
+        <div>
+          <div class="brand-event" id="hdr-event">GODAVARI PUSHKARALU 2027</div>
+          <div class="brand-title" id="hdr-title">RAKSHAK AI</div>
+          <div class="brand-sub" id="hdr-sub">Intelligent Crowd Safety and Early Warning System</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span class="pill online" id="hdr-mode-pill"><span class="dot"></span> ONLINE</span>
+        <span class="pill normal" id="hdr-alert-pill"><span class="dot"></span> Alerts: 0</span>
+        <button class="btn btn-sm" id="hdr-siren-btn" onclick="window.RakshakApp.toggleSirenMute()" title="Control-Room Siren (Extreme Conditions)">🔔 Siren: ARMED</button>
+        <button class="btn btn-sm btn-warn" onclick="window.RakshakApp.testSiren()" title="Play brief siren audio test">Test Siren</button>
+        <span class="pill mono" id="hdr-clock-pill" style="font-size:11.5px;">--:--:--</span>
+        <span class="pill mono" id="hdr-sync-pill" style="font-size:11.5px;">Sync: -</span>
+        <select style="width:auto;" onchange="window.RakshakApp.setRole(this.value)" title="Role-Based Access">
+          <option value="Operator">Role: Operator</option>
+          <option value="Supervisor" selected>Role: Supervisor</option>
+          <option value="Administrator">Role: Administrator</option>
+        </select>
+        <select style="width:auto;" onchange="window.RakshakApp.setLanguage(this.value)" title="Interface Language">
+          <option value="en" selected>EN (English)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar-nav"></aside>
+      <main class="main-content" id="tab-root">
+        <div class="card">
+          <div class="card-title">Initializing RAKSHAK AI Control Room...</div>
+          <p class="muted">Connecting to FastAPI AI pipeline & SQLite backend.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="components/i18n.js"></script>
+  <script src="components/charts.js"></script>
+  <script src="components/twin.js"></script>
+  <script src="pages/tabs_primary.js"></script>
+  <script src="pages/tabs_secondary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
