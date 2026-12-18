@@ -1,7 +1,7 @@
 # RAKSHAK AI — Godavari Pushkaralu 2027
 ### Intelligent Crowd Safety, Monitoring and Early Warning System
 
-RAKSHAK AI is a working AI-powered crowd monitoring, movement analytics, and early-warning web application built for **Godavari Pushkaralu 2027**. It processes real uploaded videos (`.mp4`, `.avi`), webcams, and RTSP streams using **YOLO11n** and **ByteTrack**,**Optical Flow**, computes crowd counts, movement vectors, heatmaps, abnormal crowd indicators, explainable risk scores, actionable operator alerts, incident video replays, and modular LoRa/sensor telemetry — with full **Online and Offline** edge operation backed by SQLite.
+RAKSHAK AI is a working AI-powered crowd monitoring, Abnormal movement and Panic Detection, and early-warning web application built for **Godavari Pushkaralu 2027**. It processes real uploaded videos (`.mp4`, `.avi`), webcams, and RTSP streams using **YOLO11n** and **ByteTrack**,**Optical Flow**, computes crowd counts, movement vectors, heatmaps, abnormal crowd indicators, explainable risk scores, actionable operator alerts, incident video replays, and modular LoRa/sensor telemetry — with full **Online and Offline** edge operation backed by SQLite.
 
 ---
 
@@ -76,7 +76,7 @@ Then open your browser at:
 
 ---
 
-## Hackathon Jury Demonstration Workflow
+
 
 1. **Command Dashboard**: Inspect the multi-ghat safety overview (clearly labeled as configurable demonstration locations) and open monitoring for **Rajamahendravaram Main Ghat**.
 2. **Live Monitoring (`videos/` included)**:
@@ -96,16 +96,6 @@ Then open your browser at:
 
 ---
 
-## Physical LoRa Hardware Integration Interface
-
-Gateways in `config/default_config.json` (or via the UI) support `mode: "serial_hardware"` with `serial_port` (e.g., `COM3` or `/dev/ttyUSB0`) at `115200` baud. Expected CSV packet line format from a LoRa receiver microcontroller:
-
-```text
-SENSOR_ID,VALUE,BATTERY_PCT,EMERGENCY_FLAG
-```
-Example: `SEN-RMV-TEMP-01,31.4,94.0,0`
-
-Video streams are never transmitted over LoRa.
 
 ---
 
@@ -117,8 +107,4 @@ Video streams are never transmitted over LoRa.
 
 ---
 
-## Running Automated Tests
 
-```bash
-python -m tests.test_pipeline
-```
