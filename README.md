@@ -1,5 +1,5 @@
 # RAKSHAK AI — Godavari Pushkaralu 2027
-### Intelligent Crowd Safety, Monitoring and Early Warning System
+### Intelligent Crowd Safety, Abnormal Movement and Panic Detection and Early Warning System
 
 RAKSHAK AI is a working AI-powered crowd monitoring, Abnormal movement and Panic Detection, and early-warning web application built for **Godavari Pushkaralu 2027**. It processes real uploaded videos (`.mp4`, `.avi`), webcams, and RTSP streams using **YOLO11n** and **ByteTrack**,**Optical Flow**, computes crowd counts, movement vectors, heatmaps, abnormal crowd indicators, explainable risk scores, actionable operator alerts, incident video replays, and modular LoRa/sensor telemetry — with full **Online and Offline** edge operation backed by SQLite.
 
